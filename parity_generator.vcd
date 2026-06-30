@@ -1,0 +1,39 @@
+$date
+	Sun Jun 28 16:09:14 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_parity_generator $end
+$var wire 1 ! parity_bit $end
+$var reg 8 " tx_data [7:0] $end
+$scope module uut $end
+$var wire 1 ! parity_bit $end
+$var wire 8 # tx_data [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b10101010 #
+b10101010 "
+1!
+$end
+#20000
+b11110000 "
+b11110000 #
+#40000
+0!
+b10111010 "
+b10111010 #
+#60000
+1!
+b0 "
+b0 #
+#80000
+b11111111 "
+b11111111 #
+#100000

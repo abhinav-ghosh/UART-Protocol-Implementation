@@ -1,0 +1,294 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000014106ba3d60 .scope module, "uart_rx" "uart_rx" 2 3;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "rx";
+    .port_info 3 /OUTPUT 8 "rx_data";
+    .port_info 4 /OUTPUT 1 "parity_error";
+    .port_info 5 /OUTPUT 1 "busy";
+v0000014106b939e0_0 .net "busy", 0 0, v0000014106b93f80_0;  1 drivers
+o0000014106baa188 .functor BUFZ 1, C4<z>; HiZ drive
+v0000014106b93a80_0 .net "clk", 0 0, o0000014106baa188;  0 drivers
+v0000014106b93800_0 .net "load", 0 0, v0000014106b938a0_0;  1 drivers
+v0000014106b93940_0 .net "parity_error", 0 0, L_0000014106b8c410;  1 drivers
+v0000014106bf6d30_0 .net "received_parity", 0 0, v0000014106b93580_0;  1 drivers
+o0000014106baa1e8 .functor BUFZ 1, C4<z>; HiZ drive
+v0000014106bf74b0_0 .net "rst_n", 0 0, o0000014106baa1e8;  0 drivers
+o0000014106baa218 .functor BUFZ 1, C4<z>; HiZ drive
+v0000014106bf7410_0 .net "rx", 0 0, o0000014106baa218;  0 drivers
+v0000014106bf7690_0 .net "rx_data", 7 0, v0000014106b93620_0;  1 drivers
+v0000014106bf6bf0_0 .net "shift", 0 0, v0000014106b94020_0;  1 drivers
+v0000014106bf7730_0 .net "start_detect_bit", 0 0, L_0000014106b8bd80;  1 drivers
+S_0000014106ba3ef0 .scope module, "checker" "parity_checker" 2 83, 3 3 0, S_0000014106ba3d60;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 8 "rx_data";
+    .port_info 1 /INPUT 1 "received_parity";
+    .port_info 2 /OUTPUT 1 "parity_error";
+L_0000014106b8ca30 .functor NOT 1, L_0000014106bf6c90, C4<0>, C4<0>, C4<0>;
+L_0000014106b8c410 .functor XOR 1, L_0000014106b8ca30, v0000014106b93580_0, C4<0>, C4<0>;
+v0000014106cb72d0_0 .net *"_ivl_1", 0 0, L_0000014106bf6c90;  1 drivers
+v0000014106b9d710_0 .net "calculated_parity", 0 0, L_0000014106b8ca30;  1 drivers
+v0000014106b8aa80_0 .net "parity_error", 0 0, L_0000014106b8c410;  alias, 1 drivers
+v0000014106b8ab20_0 .net "received_parity", 0 0, v0000014106b93580_0;  alias, 1 drivers
+v0000014106ba4080_0 .net "rx_data", 7 0, v0000014106b93620_0;  alias, 1 drivers
+L_0000014106bf6c90 .reduce/xor v0000014106b93620_0;
+S_0000014106b95e90 .scope module, "edge_detector" "neg_edge_detector" 2 31, 4 3 0, S_0000014106ba3d60;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "rx";
+    .port_info 3 /OUTPUT 1 "neg_edge";
+L_0000014106b8bfb0 .functor NOT 1, o0000014106baa218, C4<0>, C4<0>, C4<0>;
+L_0000014106b8bd80 .functor AND 1, v0000014106b93c60_0, L_0000014106b8bfb0, C4<1>, C4<1>;
+v0000014106ba4120_0 .net *"_ivl_0", 0 0, L_0000014106b8bfb0;  1 drivers
+v0000014106b96020_0 .net "clk", 0 0, o0000014106baa188;  alias, 0 drivers
+v0000014106b960c0_0 .net "neg_edge", 0 0, L_0000014106b8bd80;  alias, 1 drivers
+v0000014106b93ee0_0 .net "rst_n", 0 0, o0000014106baa1e8;  alias, 0 drivers
+v0000014106b93da0_0 .net "rx", 0 0, o0000014106baa218;  alias, 0 drivers
+v0000014106b93c60_0 .var "rx_d", 0 0;
+E_0000014106b86a20/0 .event negedge, v0000014106b93ee0_0;
+E_0000014106b86a20/1 .event posedge, v0000014106b96020_0;
+E_0000014106b86a20 .event/or E_0000014106b86a20/0, E_0000014106b86a20/1;
+S_0000014106b94400 .scope module, "receiver_fsm" "rx_fsm" 2 46, 5 3 0, S_0000014106ba3d60;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "start_detect_bit";
+    .port_info 3 /INPUT 1 "serial_data_in";
+    .port_info 4 /OUTPUT 1 "shift";
+    .port_info 5 /OUTPUT 1 "load";
+    .port_info 6 /OUTPUT 1 "busy";
+P_0000014106b85e90 .param/l "HALF_WAIT" 1 5 22, C4<001>;
+P_0000014106b85ec8 .param/l "IDLE" 1 5 21, C4<000>;
+P_0000014106b85f00 .param/l "LOAD" 1 5 24, C4<011>;
+P_0000014106b85f38 .param/l "SHIFT" 1 5 23, C4<010>;
+P_0000014106b85f70 .param/l "WAIT" 1 5 25, C4<100>;
+v0000014106b93b20_0 .var "bit_count", 3 0;
+v0000014106b93f80_0 .var "busy", 0 0;
+v0000014106b94340_0 .net "clk", 0 0, o0000014106baa188;  alias, 0 drivers
+v0000014106b938a0_0 .var "load", 0 0;
+v0000014106b93bc0_0 .net "rst_n", 0 0, o0000014106baa1e8;  alias, 0 drivers
+v0000014106b93440_0 .var "sample_count", 4 0;
+v0000014106b934e0_0 .net "serial_data_in", 0 0, o0000014106baa218;  alias, 0 drivers
+v0000014106b94020_0 .var "shift", 0 0;
+v0000014106b93d00_0 .net "start_detect_bit", 0 0, L_0000014106b8bd80;  alias, 1 drivers
+v0000014106b93e40_0 .var "state", 2 0;
+S_0000014106b96160 .scope module, "shift_register" "sipo" 2 64, 6 3 0, S_0000014106ba3d60;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "shift";
+    .port_info 3 /INPUT 1 "load";
+    .port_info 4 /INPUT 1 "rx";
+    .port_info 5 /OUTPUT 8 "rx_data";
+    .port_info 6 /OUTPUT 1 "received_parity";
+v0000014106b940c0_0 .net "clk", 0 0, o0000014106baa188;  alias, 0 drivers
+v0000014106b94160_0 .net "load", 0 0, v0000014106b938a0_0;  alias, 1 drivers
+v0000014106b93580_0 .var "received_parity", 0 0;
+v0000014106b94200_0 .net "rst_n", 0 0, o0000014106baa1e8;  alias, 0 drivers
+v0000014106b942a0_0 .net "rx", 0 0, o0000014106baa218;  alias, 0 drivers
+v0000014106b93620_0 .var "rx_data", 7 0;
+v0000014106b93760_0 .net "shift", 0 0, v0000014106b94020_0;  alias, 1 drivers
+v0000014106b936c0_0 .var "shift_reg", 10 0;
+    .scope S_0000014106b95e90;
+T_0 ;
+    %wait E_0000014106b86a20;
+    %load/vec4 v0000014106b93ee0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0000014106b93c60_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v0000014106b93da0_0;
+    %assign/vec4 v0000014106b93c60_0, 0;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_0000014106b94400;
+T_1 ;
+    %wait E_0000014106b86a20;
+    %load/vec4 v0000014106b93bc0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0000014106b93440_0, 0;
+    %pushi/vec4 0, 0, 4;
+    %assign/vec4 v0000014106b93b20_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b94020_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b938a0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b93f80_0, 0;
+    %jmp T_1.1;
+T_1.0 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b94020_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b938a0_0, 0;
+    %load/vec4 v0000014106b93e40_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 3;
+    %cmp/u;
+    %jmp/1 T_1.2, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 3;
+    %cmp/u;
+    %jmp/1 T_1.3, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 3;
+    %cmp/u;
+    %jmp/1 T_1.4, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 3;
+    %cmp/u;
+    %jmp/1 T_1.5, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 3;
+    %cmp/u;
+    %jmp/1 T_1.6, 6;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+    %jmp T_1.8;
+T_1.2 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b93f80_0, 0;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0000014106b93440_0, 0;
+    %pushi/vec4 0, 0, 4;
+    %assign/vec4 v0000014106b93b20_0, 0;
+    %load/vec4 v0000014106b93d00_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.9, 8;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0000014106b93f80_0, 0;
+    %pushi/vec4 1, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+T_1.9 ;
+    %jmp T_1.8;
+T_1.3 ;
+    %load/vec4 v0000014106b93440_0;
+    %cmpi/e 7, 0, 5;
+    %jmp/0xz  T_1.11, 4;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0000014106b93440_0, 0;
+    %load/vec4 v0000014106b934e0_0;
+    %cmpi/e 0, 0, 1;
+    %jmp/0xz  T_1.13, 4;
+    %pushi/vec4 2, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+    %jmp T_1.14;
+T_1.13 ;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+T_1.14 ;
+    %jmp T_1.12;
+T_1.11 ;
+    %load/vec4 v0000014106b93440_0;
+    %addi 1, 0, 5;
+    %assign/vec4 v0000014106b93440_0, 0;
+T_1.12 ;
+    %jmp T_1.8;
+T_1.4 ;
+    %load/vec4 v0000014106b93440_0;
+    %cmpi/e 15, 0, 5;
+    %jmp/0xz  T_1.15, 4;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0000014106b93440_0, 0;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0000014106b94020_0, 0;
+    %load/vec4 v0000014106b93b20_0;
+    %cmpi/e 10, 0, 4;
+    %jmp/0xz  T_1.17, 4;
+    %pushi/vec4 3, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+    %jmp T_1.18;
+T_1.17 ;
+    %load/vec4 v0000014106b93b20_0;
+    %addi 1, 0, 4;
+    %assign/vec4 v0000014106b93b20_0, 0;
+T_1.18 ;
+    %jmp T_1.16;
+T_1.15 ;
+    %load/vec4 v0000014106b93440_0;
+    %addi 1, 0, 5;
+    %assign/vec4 v0000014106b93440_0, 0;
+T_1.16 ;
+    %jmp T_1.8;
+T_1.5 ;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0000014106b938a0_0, 0;
+    %pushi/vec4 4, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+    %jmp T_1.8;
+T_1.6 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b93f80_0, 0;
+    %pushi/vec4 0, 0, 3;
+    %assign/vec4 v0000014106b93e40_0, 0;
+    %jmp T_1.8;
+T_1.8 ;
+    %pop/vec4 1;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0000014106b96160;
+T_2 ;
+    %wait E_0000014106b86a20;
+    %load/vec4 v0000014106b94200_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.0, 8;
+    %pushi/vec4 0, 0, 11;
+    %assign/vec4 v0000014106b936c0_0, 0;
+    %pushi/vec4 0, 0, 8;
+    %assign/vec4 v0000014106b93620_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000014106b93580_0, 0;
+    %jmp T_2.1;
+T_2.0 ;
+    %load/vec4 v0000014106b93760_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.2, 8;
+    %load/vec4 v0000014106b942a0_0;
+    %load/vec4 v0000014106b936c0_0;
+    %parti/s 10, 1, 2;
+    %concat/vec4; draw_concat_vec4
+    %assign/vec4 v0000014106b936c0_0, 0;
+T_2.2 ;
+    %load/vec4 v0000014106b94160_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.4, 8;
+    %load/vec4 v0000014106b936c0_0;
+    %parti/s 8, 1, 2;
+    %assign/vec4 v0000014106b93620_0, 0;
+    %load/vec4 v0000014106b936c0_0;
+    %parti/s 1, 9, 5;
+    %assign/vec4 v0000014106b93580_0, 0;
+T_2.4 ;
+T_2.1 ;
+    %jmp T_2;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 7;
+    "N/A";
+    "<interactive>";
+    "rtl/uart_rx.v";
+    "rtl/parity_checker.v";
+    "rtl/neg_edge_detector.v";
+    "rtl/rx_fsm.v";
+    "rtl/sipo.v";

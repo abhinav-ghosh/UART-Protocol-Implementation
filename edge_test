@@ -1,0 +1,50 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000191ad376c00 .scope module, "neg_edge_detector" "neg_edge_detector" 2 3;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "rx";
+    .port_info 3 /OUTPUT 1 "neg_edge";
+o00000191ad657098 .functor BUFZ 1, C4<z>; HiZ drive
+L_00000191ad3774f0 .functor NOT 1, o00000191ad657098, C4<0>, C4<0>, C4<0>;
+L_00000191ad37e9c0 .functor AND 1, v00000191ad377010_0, L_00000191ad3774f0, C4<1>, C4<1>;
+v00000191ad3772d0_0 .net *"_ivl_0", 0 0, L_00000191ad3774f0;  1 drivers
+o00000191ad657008 .functor BUFZ 1, C4<z>; HiZ drive
+v00000191ad376d90_0 .net "clk", 0 0, o00000191ad657008;  0 drivers
+v00000191ad376e30_0 .net "neg_edge", 0 0, L_00000191ad37e9c0;  1 drivers
+o00000191ad657068 .functor BUFZ 1, C4<z>; HiZ drive
+v00000191ad376ed0_0 .net "rst_n", 0 0, o00000191ad657068;  0 drivers
+v00000191ad376f70_0 .net "rx", 0 0, o00000191ad657098;  0 drivers
+v00000191ad377010_0 .var "rx_d", 0 0;
+E_00000191ad378f60/0 .event negedge, v00000191ad376ed0_0;
+E_00000191ad378f60/1 .event posedge, v00000191ad376d90_0;
+E_00000191ad378f60 .event/or E_00000191ad378f60/0, E_00000191ad378f60/1;
+    .scope S_00000191ad376c00;
+T_0 ;
+    %wait E_00000191ad378f60;
+    %load/vec4 v00000191ad376ed0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v00000191ad377010_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v00000191ad376f70_0;
+    %assign/vec4 v00000191ad377010_0, 0;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "rtl/neg_edge_detector.v";
